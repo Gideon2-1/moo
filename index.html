@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For You ❤️</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
+body{background:#0f0a12;color:#fff;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px;overflow-x:hidden}
+.card{max-width:520px;width:100%;background:#1d1226;border:1px solid #3a234a;border-radius:24px;padding:32px 26px;text-align:center;box-shadow:0 20px 60px rgba(0,0,0,.5)}
+.heart{font-size:56px;animation:beat 1.2s infinite}
+@keyframes beat{0%,100%{transform:scale(1)}50%{transform:scale(1.2)}}
+h1{font-size:38px;margin:12px 0 6px}
+h1 span{color:#ff4d8d}
+p{color:#d8c8e6;line-height:1.6;margin:10px 0}
+.badge{display:inline-block;background:#ff4d8d;color:#fff;padding:6px 14px;border-radius:999px;font-size:13px;margin:10px 0}
+.btn{display:block;width:100%;padding:14px;border:0;border-radius:14px;font-size:16px;font-weight:bold;cursor:pointer;margin:10px 0}
+.pink{background:#ff4d8d;color:#fff}
+.white{background:#fff;color:#1d1226}
+.box{background:#2a1a38;border-radius:16px;padding:16px;margin-top:16px;text-align:left;display:none}
+.box.show{display:block}
+.box b{color:#ff8fb5}
+small{color:#9b8aa8}
+</style>
+</head>
+<body>
+<div class="card">
+<div class="heart">❤️</div>
+<div class="badge">FOR YOU, FROM GIDEON</div>
+<h1>For You <span>❤️</span></h1>
+<p>A little corner of the internet, made just for you. No wahala, just love.</p>
+<button class="btn pink" onclick="show('letter')">💌 Open My Letter</button>
+<button class="btn white" onclick="show('reasons')">✨ 3 Reasons I Like You</button>
+<button class="btn pink" onclick="window.open('https://open.spotify.com/search/dandelions%20ruth%20b','_blank')">🎵 Play Dandelions</button>
+<div id="letter" class="box">
+<b>Dear You,</b><br><br>
+I just wanted to make you smile today. You make ordinary days feel soft and special. Thank you for being you.<br><br>
+— With all my heart, <b>Gideon</b>
+</div>
+<div id="reasons" class="box">
+<b>1.</b> Your smile dey calm my stress.<br>
+<b>2.</b> Talking to you na my favourite part of the day.<br>
+<b>3.</b> You make me want to be better.
+</div>
+<p><small>Made with ❤️ by Gideon • moo</small></p>
+</div>
+<script>
+function show(id){
+document.getElementById('letter').classList.remove('show');
+document.getElementById('reasons').classList.remove('show');
+document.getElementById(id).classList.add('show');
+}
+</script>
+</body>
+</html>
