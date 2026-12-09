@@ -3,52 +3,175 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>For You ❤️</title>
+<title>For You 💜</title>
 <style>
-*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
-body{background:#0f0a12;color:#fff;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px;overflow-x:hidden}
-.card{max-width:520px;width:100%;background:#1d1226;border:1px solid #3a234a;border-radius:24px;padding:32px 26px;text-align:center;box-shadow:0 20px 60px rgba(0,0,0,.5)}
-.heart{font-size:56px;animation:beat 1.2s infinite}
-@keyframes beat{0%,100%{transform:scale(1)}50%{transform:scale(1.2)}}
-h1{font-size:38px;margin:12px 0 6px}
-h1 span{color:#ff4d8d}
-p{color:#d8c8e6;line-height:1.6;margin:10px 0}
-.badge{display:inline-block;background:#ff4d8d;color:#fff;padding:6px 14px;border-radius:999px;font-size:13px;margin:10px 0}
-.btn{display:block;width:100%;padding:14px;border:0;border-radius:14px;font-size:16px;font-weight:bold;cursor:pointer;margin:10px 0}
-.pink{background:#ff4d8d;color:#fff}
-.white{background:#fff;color:#1d1226}
-.box{background:#2a1a38;border-radius:16px;padding:16px;margin-top:16px;text-align:left;display:none}
-.box.show{display:block}
-.box b{color:#ff8fb5}
-small{color:#9b8aa8}
+  *{box-sizing:border-box;font-family:'Segoe UI',sans-serif}
+  body{margin:0;background:#12051f;display:flex;justify-content:center;min-height:100vh}
+  .card{background:#1e0f33;width:100%;max-width:480px;margin:16px;border-radius:28px;overflow:hidden;box-shadow:0 15px 40px rgba(0,0,0,.5);color:white}
+  .top{
+    background: linear-gradient(rgba(20,5,35,.55), rgba(20,5,35,.85)), url('https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?w=800&q=80');
+    background-size:cover;background-position:center;
+    padding:38px 22px 28px;text-align:center;color:white
+  }
+  .top h1{margin:0;font-size:32px}
+  .top p{margin:8px 0 0;opacity:.9}
+  .music-btn{background:rgba(255,255,255,.2);border:1px solid white;color:white;padding:8px 16px;border-radius:999px;margin-top:14px;cursor:pointer;font-size:14px}
+  .body{padding:22px}
+  h2{color:#e9d5ff;font-size:22px;margin:0 0 6px}
+  p.sub{color:#c4b5fd;margin:0 0 18px}
+  input{width:100%;padding:14px;border:2px solid #4c1d95;border-radius:14px;font-size:16px;outline:none;margin-bottom:12px;background:#2e1065;color:white}
+  input::placeholder{color:#a78bfa}
+  .opt{display:block;width:100%;text-align:left;background:#2e1065;border:2px solid #4c1d95;color:white;padding:14px 16px;border-radius:16px;margin-bottom:10px;font-size:16px;cursor:pointer}
+  .opt:hover{background:#4c1d95}
+  .btn{background:#a855f7;color:white;border:none;width:100%;padding:15px;border-radius:16px;font-size:17px;font-weight:700;cursor:pointer}
+  .btn2{background:#3b0764;color:#e9d5ff;border:none;width:100%;padding:14px;border-radius:16px;font-size:16px;font-weight:700;cursor:pointer;margin-top:10px}
+  .hidden{display:none}
+  .poem{background:#2e1065;border:1px solid #a855f7;padding:18px;border-radius:18px;line-height:1.6;color:#f5d0fe}
+  .heart{font-size:48px;text-align:center}
+  .result{background:#2e1065;border-radius:16px;padding:16px;line-height:1.7}
 </style>
 </head>
 <body>
 <div class="card">
-<div class="heart">❤️</div>
-<div class="badge">FOR YOU, FROM GIDEON</div>
-<h1>For You <span>❤️</span></h1>
-<p>A little corner of the internet, made just for you. No wahala, just love.</p>
-<button class="btn pink" onclick="show('letter')">💌 Open My Letter</button>
-<button class="btn white" onclick="show('reasons')">✨ 3 Reasons I Like You</button>
-<button class="btn pink" onclick="window.open('https://open.spotify.com/search/dandelions%20ruth%20b','_blank')">🎵 Play Dandelions</button>
-<div id="letter" class="box">
-<b>Dear You,</b><br><br>
-I just wanted to make you smile today. You make ordinary days feel soft and special. Thank you for being you.<br><br>
-— With all my heart, <b>Gideon</b>
-</div>
-<div id="reasons" class="box">
-<b>1.</b> Your smile dey calm my stress.<br>
-<b>2.</b> Talking to you na my favourite part of the day.<br>
-<b>3.</b> You make me want to be better.
-</div>
-<p><small>Made with ❤️ by Gideon • moo</small></p>
+  <div class="top">
+    <div style="font-size:44px">🌹🌙💜</div>
+    <h1 id="topTitle">For You</h1>
+    <p>From Gideon with love</p>
+    <button class="music-btn" onclick="playMusic()">▶ Play Dandelions 🎵</button>
+    <audio id="bgMusic" loop>
+      <source src="dandelions.mp3" type="audio/mpeg">
+    </audio>
+  </div>
+  <div class="body">
+    <div id="step-names">
+      <h2>Hi, what's your name? 💌</h2>
+      <p class="sub">Put your name, make we make am special for you.</p>
+      <input id="girlName" placeholder="Your name e.g. Lisa">
+      <button class="btn" onclick="startQuiz()">Continue →</button>
+    </div>
+    <div id="step-1" class="hidden">
+      <h2>What is your best food?</h2>
+      <p class="sub" id="q1sub"></p>
+      <button class="opt" onclick="answer(1,'Swallow e.g. Amala / Pounded Yam')">🍲 Swallow e.g. Amala / Pounded Yam</button>
+      <button class="opt" onclick="answer(1,'Yam and Egg')">🍳 Yam and Egg</button>
+      <button class="opt" onclick="answer(1,'Jollof Rice')">🍚 Jollof Rice</button>
+      <button class="opt" onclick="answer(1,'Fried Rice')">🍛 Fried Rice</button>
+      <button class="opt" onclick="answer(1,'Other')">✨ Other</button>
+    </div>
+    <div id="step-2" class="hidden">
+      <h2>What is your best colour?</h2>
+      <p class="sub">Pick the one you love most.</p>
+      <button class="opt" onclick="answer(2,'Pink')">🩷 Pink</button>
+      <button class="opt" onclick="answer(2,'Lilac / Purple')">💜 Lilac / Purple</button>
+      <button class="opt" onclick="answer(2,'Blue')">💙 Blue</button>
+      <button class="opt" onclick="answer(2,'Black')">🖤 Black</button>
+      <button class="opt" onclick="answer(2,'Other')">✨ Other</button>
+    </div>
+    <div id="step-3" class="hidden">
+      <h2>Do you think Gideon is charming?</h2>
+      <p class="sub">Be honest, no pressure.</p>
+      <button class="opt" onclick="answer(3,'Yes, very charming')">😍 Yes, very charming</button>
+      <button class="opt" onclick="answer(3,'Yes, a little')">🙂 Yes, a little</button>
+      <button class="opt" onclick="answer(3,'He is okay')">😌 He is okay</button>
+      <button class="opt" onclick="answer(3,'Not really')">🤔 Not really</button>
+    </div>
+    <div id="step-4" class="hidden">
+      <h2>What do you like most about Gideon?</h2>
+      <p class="sub">Pick one.</p>
+      <button class="opt" onclick="answer(4,'His smile')">😊 His smile</button>
+      <button class="opt" onclick="answer(4,'His kindness')">💛 His kindness</button>
+      <button class="opt" onclick="answer(4,'His sense of humour')">😂 His sense of humour</button>
+      <button class="opt" onclick="answer(4,'The way he cares')">🫶 The way he cares</button>
+      <button class="opt" onclick="answer(4,'Everything about him')">💖 Everything about him</button>
+    </div>
+    <div id="step-final" class="hidden">
+      <div class="heart">💜</div>
+      <h2 id="finalQ" style="text-align:center"></h2>
+      <p class="sub" style="text-align:center">Take your time. Your answer is yours.</p>
+      <button class="btn" onclick="finalAnswer('Yes')">Yes 💜</button>
+      <button class="btn2" onclick="finalAnswer('No')">No</button>
+    </div>
+    <div id="step-yes" class="hidden">
+      <div class="heart">🎉💜🥰</div>
+      <h2 style="text-align:center" id="yesTitle"></h2>
+      <div class="poem">
+        From the first day you smiled at me, my world became brighter.<br><br>
+        Your laugh is my favourite sound, and your kindness is something I admire every day.<br><br>
+        If you say yes, I promise to care for you, to listen to you, and to make you smile every day.<br><br>
+        Thank you for choosing me. 💜
+      </div>
+      <button class="btn2" onclick="showSummary()">See My Answers →</button>
+    </div>
+    <div id="step-no" class="hidden">
+      <div class="heart">💜</div>
+      <h2 style="text-align:center">No problem at all.</h2>
+      <div class="poem">
+        Thank you for being honest with me. I understand, and I really appreciate you.<br><br>
+        No pressure, ever. You are still amazing, and I am grateful for you.
+      </div>
+      <h2 style="margin-top:20px">Can I ask one last thing?</h2>
+      <p class="sub">Why do you think he is not the one for you right now?</p>
+      <button class="opt" onclick="noReason('The timing is not right')">⏰ The timing is not right</button>
+      <button class="opt" onclick="noReason('I am not ready for a relationship')">🌱 I am not ready for a relationship</button>
+      <button class="opt" onclick="noReason('I see him as a friend for now')">🤝 I see him as a friend for now</button>
+      <button class="opt" onclick="noReason('I need more time')">⏳ I need more time</button>
+      <button class="opt" onclick="noReason('I just don\'t feel that way')">💭 I just don't feel that way</button>
+    </div>
+    <div id="step-summary" class="hidden">
+      <h2>Your Answers 💌</h2>
+      <p class="sub">Press Share, e go open WhatsApp, you go pick who you wan send am to.</p>
+      <div class="result" id="summaryBox"></div>
+      <button class="btn" style="background:#25D366" onclick="shareWhatsApp()">Share on WhatsApp 💚</button>
+    </div>
+  </div>
 </div>
 <script>
-function show(id){
-document.getElementById('letter').classList.remove('show');
-document.getElementById('reasons').classList.remove('show');
-document.getElementById(id).classList.add('show');
+let guy="Gideon", girl="", answers={};
+function playMusic(){
+  let m=document.getElementById('bgMusic');
+  m.volume=0.25; // low key
+  m.play();
+  event.target.innerText="🎵 Dandelions is playing...";
+}
+function show(id){ document.querySelectorAll('.body > div').forEach(d=>d.classList.add('hidden')); document.getElementById(id).classList.remove('hidden'); }
+function startQuiz(){
+  girl=document.getElementById('girlName').value.trim() || "Beautiful";
+  document.getElementById('topTitle').innerText = "For " + girl + " 💜";
+  document.getElementById('q1sub').innerText = girl + ", pick your favourite.";
+  document.getElementById('finalQ').innerText = girl + ", will you be my girlfriend?";
+  show('step-1');
+}
+function answer(step,val){
+  answers[step]=val;
+  if(step==1) show('step-2');
+  if(step==2) show('step-3');
+  if(step==3) show('step-4');
+  if(step==4) show('step-final');
+}
+function finalAnswer(val){
+  answers['final']=val;
+  if(val=='Yes'){
+    document.getElementById('yesTitle').innerText = girl + " said Yes! 💜";
+    show('step-yes');
+  } else { show('step-no'); }
+}
+function noReason(val){ answers['reason']=val; showSummary(); }
+function showSummary(){
+  let html = "<b>Girl:</b> "+girl+"<br><b>From:</b> "+guy+"<br><br>"
+    + "<b>Best food:</b> "+(answers[1]||"-")+"<br>"
+    + "<b>Best colour:</b> "+(answers[2]||"-")+"<br>"
+    + "<b>Is he charming?</b> "+(answers[3]||"-")+"<br>"
+    + "<b>What do you like about him?</b> "+(answers[4]||"-")+"<br>"
+    + "<b>Will you be my girlfriend?</b> "+(answers['final']||"-")+"<br>";
+  if(answers['reason']) html += "<b>Why not now?</b> "+answers['reason']+"<br>";
+  document.getElementById('summaryBox').innerHTML=html;
+  show('step-summary');
+}
+function shareWhatsApp(){
+  let text = "Hi Gideon! This is " + girl + " 💜 Here are my answers:\n\nBest food: "+(answers[1]||"-")+"\nBest colour: "+(answers[2]||"-")+"\nIs he charming? "+(answers[3]||"-")+"\nWhat I like about him: "+(answers[4]||"-")+"\nWill you be my girlfriend? "+(answers['final']||"-");
+  if(answers['reason']) text += "\nWhy not now? "+answers['reason'];
+  text += "\n\nSent from my love quiz 💜";
+  window.open("https://wa.me/?text=" + encodeURIComponent(text), "_blank");
 }
 </script>
 </body>
